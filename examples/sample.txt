@@ -1,0 +1,3 @@
+A cat and a catalog under a blue sky.
+C++ uses red, green markers.
+Это кот рядом. Котёнок спит.
