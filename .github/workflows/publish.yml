@@ -1,0 +1,50 @@
+name: Publish tested 0.2.0 candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dictionary-search-release-0.2.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'Froliki-NN/npp-dictionary-search' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Froliki-NN/npp-dictionary-search
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Confirm the tested run and fetch its artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/Froliki-NN/npp-dictionary-search/actions/runs/51946981754 > run.json
+          gh api repos/Froliki-NN/npp-dictionary-search/actions/runs/51946981754/jobs > jobs.json
+          python - <<'PY'
+          import json
+          run = json.load(open('run.json'))
+          assert run['head_sha'] == 'c5e328465fcfba2f4a0d9e726a796718bcb60813'
+          assert run['conclusion'] == 'success' and run['event'] == 'push'
+          jobs = json.load(open('jobs.json'))['jobs']
+          assert {j['name'] for j in jobs} == {'portable', 'windows (x64)', 'windows (x86)'}
+          assert all(j['conclusion'] == 'success' for j in jobs)
+          PY
+          gh run download 51946981754 --name DictionarySearch-x64 --dir tested/x64
+          gh run download 51946981754 --name DictionarySearch-x86 --dir tested/x86
+      - name: Verify unchanged code and package the tested DLLs
+        run: python tools/prepare_release.py
+      - name: Publish the candidate without replacing any existing release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v0.2.0 >/dev/null 2>&1; then
+            echo 'Release v0.2.0 already exists; refusing to replace assets.'
+            exit 1
+          fi
+          gh release create v0.2.0 dist/DictionarySearch-v0.2.0-x64.zip dist/DictionarySearch-v0.2.0-x86.zip dist/DictionarySearch-v0.2.0-source.zip dist/SHA256SUMS.txt dist/catalog/entry.x64.json dist/catalog/entry.x86.json --target "$GITHUB_SHA" --title 'Dictionary Search 0.2.0 — preview' --notes-file docs/RELEASE_NOTES.md --prerelease
