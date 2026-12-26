@@ -1,0 +1,47 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build, test core, examples, DLL loading and resources
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSINSTALL=%%i"
+          call "%VSINSTALL%\VC\Auxiliary\Build\vcvarsall.bat" ${{ matrix.arch }}
+          if errorlevel 1 exit /b 1
+          call tools\build-windows.cmd
+          if errorlevel 1 exit /b 1
+          python tools\package_release.py --arch ${{ matrix.arch }} --dll build\windows\DictionarySearch.dll
+          if errorlevel 1 exit /b 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DictionarySearch-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+  portable:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Core and example checks
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -I src src/core.cpp tests/core_tests.cpp -o core_tests
+          ./core_tests
+          g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror -I src src/core.cpp tests/example_tests.cpp -o example_tests
+          ./example_tests
+          g++ -std=c++17 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I src src/core.cpp tests/core_tests.cpp -o core_tests_sanitized
+          ./core_tests_sanitized
