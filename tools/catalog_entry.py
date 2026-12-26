@@ -11,7 +11,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo", required=True, help="GitHub OWNER/REPOSITORY")
     p.add_argument("--author", required=True)
-    p.add_argument("--npp-min", required=True, help="Oldest Notepad++ version actually tested")
+    p.add_argument("--npp-min", required=True, help="Target minimum; validate host integration before marking the catalog PR ready")
     p.add_argument("--dist", type=Path, default=Path("dist"))
     p.add_argument("--out", type=Path, default=Path("dist/catalog"))
     a = p.parse_args()
