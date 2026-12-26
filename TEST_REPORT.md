@@ -15,7 +15,7 @@ Date: 2026-12-26. Status: publication candidate, not an approved catalog release
 - New regressions cover punctuation in single-column CSV, ambiguous delimiter
   detection, inconsistencies after row 40 and literal HTML-source matching.
 - The native 50,000-rule benchmark returned the three expected matches. Timing
-  is in verification/core-tests.log and describes only this Linux execution.
+  describes only the local Linux execution; raw environment logs are not published.
 - x64 and x86 DLL cross-builds completed using official llvm-mingw 20261215 (UCRT),
   with -Wall -Wextra -Wpedantic -Werror and static C++ runtime linkage.
 - The compiler archive SHA-256 matched the digest of the official GitHub release asset.
@@ -24,24 +24,30 @@ Date: 2026-12-26. Status: publication candidate, not an approved catalog release
 - Per-architecture release ZIPs were checked for DLL root placement and correct
   architecture/version. Checksums were generated from their exact bytes.
 
+## Executed on GitHub Actions
+
+Run: https://github.com/Froliki-NN/npp-dictionary-search/actions/runs/51946981754
+Tested source commit: c5e328465fcfba2f4a0d9e726a796718bcb60813.
+All three jobs completed successfully: portable, Windows x64 and Windows x86.
+
+The Windows jobs ran MSVC compilation, 34 core scenarios, 2,000 randomized
+comparisons, all four example-file checks, LoadLibrary/FreeLibrary, six required
+exports, nine command records, Unicode ABI and all 21 non-ASCII dialog labels.
+The portable job also ran AddressSanitizer/UndefinedBehaviorSanitizer successfully.
+Release packaging reuses exactly those tested DLL bytes and checks that compiled
+source files still match that commit (allowing Git line-ending normalization).
+
 ## Reviewed, but not executed inside Notepad++
 
-The Replace All fix handles NPPN_GLOBALMODIFIED using BufferID from hwndFrom as
-specified by the vendored Notepad++ header. Normal edits, buffer changes, import
-replacement and options changes invalidate previous results in the existing design.
-Review alone does not verify interaction with the editor.
+The Replace All handler follows the documented NPPN_GLOBALMODIFIED notification.
+Host integration is not proven by a successful DLL-loading test.
 
 ## Pending
 
-- Windows MSVC build and DLL runtime smoke tests; the supplied x86/x64 GitHub Actions
-  workflow is prepared; execution results must be recorded after its first run.
-- Real Notepad++ integration: docking, theme switching, dialogs, selections, byte
-  positions, notifications, cancellation, exports and shutdown.
-- Declared oldest/newest Notepad++ compatibility and debug Plugins Admin
-  install/update/remove tests (see docs/WINDOWS_CHECKS.md).
+- Full Notepad++ integration: docking, themes, dialogs, highlighting, selections,
+  notifications, cancellation, exports and shutdown.
+- Oldest/newest Notepad++ compatibility and Plugins Admin install/update/remove.
 - Antivirus scanning, signing and external security review have not been performed.
-- Public repository created: https://github.com/Froliki-NN/npp-dictionary-search
-- No release or upstream pull request has been created yet.
 
-Raw local evidence is in verification/. A successful cross-build or resource test
-must not be described as successful Windows runtime or Plugins Admin testing.
+The release is a preview. The catalog submission must remain a draft until host
+integration checks are completed. Raw local environment logs are not published.

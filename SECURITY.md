@@ -14,7 +14,7 @@ matched rules and source excerpts. The plugin does not save preferences or the
 loaded dictionary. This does not prevent host session backups, paging or crash dumps.
 
 The DLLs are unsigned. No antivirus approval, external security audit or complete
-Windows integration verification is claimed. Local automated checks are described
+Windows integration verification is claimed. Completed local and Windows CI checks are described
 in TEST_REPORT.md. Distribution through Plugins Admin would not change these facts.
 
 Do not attach a confidential dictionary, document or report to a public issue.

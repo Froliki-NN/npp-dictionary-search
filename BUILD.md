@@ -20,7 +20,7 @@ Produces `build/x64/DictionarySearch.dll` and `build/x86/DictionarySearch.dll`. 
 
 ## Windows
 
-Open the x64 or x86 Native Tools Command Prompt for Visual Studio 2022 with the C++ workload and Windows SDK installed, then run `tools\build-windows.cmd`. Python 3 must also be on PATH for PE-resource verification. This build route is supplied but has not been executed in the development environment. The selected tool prompt determines architecture. The script builds the DLL, runs core and fixture tests, loads/unloads the DLL and verifies dialog resources. GitHub Actions runs this route for both architectures after the repository is connected and pushed.
+Open the x64 or x86 Native Tools Command Prompt for Visual Studio 2022 with the C++ workload and Windows SDK installed, then run `tools\build-windows.cmd`. Python 3 must also be on PATH for PE-resource verification. This route passed on GitHub Actions Windows runners for x64 and x86 (run 51946981754). The selected tool prompt determines architecture. The script builds the DLL, runs core and fixture tests, loads/unloads the DLL and verifies dialog resources. GitHub Actions runs this route for both architectures on pushes and pull requests.
 
 ## Portable tests
 
