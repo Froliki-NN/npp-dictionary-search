@@ -1,0 +1,101 @@
+{
+  "sha": "4ff4bf65d62835e33d7d92394bad2c8228d61673",
+  "node_id": "C_kwDOAffEG9oAKDRmZjRiZjY1ZDYyODM1ZTMzZDdkOTIzOTRiYWQyYzgyMjhkNjE2NzM",
+  "commit": {
+    "author": {
+      "name": "Don Ho",
+      "email": "don.h@free.fr",
+      "date": "2026-12-24T17:06:50Z"
+    },
+    "committer": {
+      "name": "Don Ho",
+      "email": "don.h@free.fr",
+      "date": "2026-12-24T17:06:50Z"
+    },
+    "message": "Fix argument \"-qSpeed\" bad value crash issue",
+    "tree": {
+      "sha": "55f389e60b19333bcbd2a4595cb063549986ee3a",
+      "url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/git/trees/55f389e60b19333bcbd2a4595cb063549986ee3a"
+    },
+    "url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/git/commits/4ff4bf65d62835e33d7d92394bad2c8228d61673",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/commits/4ff4bf65d62835e33d7d92394bad2c8228d61673",
+  "html_url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/4ff4bf65d62835e33d7d92394bad2c8228d61673",
+  "comments_url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/commits/4ff4bf65d62835e33d7d92394bad2c8228d61673/comments",
+  "author": {
+    "login": "donho",
+    "id": 90293,
+    "node_id": "MDQ6VXNlcjkwMjkz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/90293?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/donho",
+    "html_url": "https://github.com/donho",
+    "followers_url": "https://api.github.com/users/donho/followers",
+    "following_url": "https://api.github.com/users/donho/following{/other_user}",
+    "gists_url": "https://api.github.com/users/donho/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/donho/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/donho/subscriptions",
+    "organizations_url": "https://api.github.com/users/donho/orgs",
+    "repos_url": "https://api.github.com/users/donho/repos",
+    "events_url": "https://api.github.com/users/donho/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/donho/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "donho",
+    "id": 90293,
+    "node_id": "MDQ6VXNlcjkwMjkz",
+    "avatar_url": "https://avatars.githubusercontent.com/u/90293?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/donho",
+    "html_url": "https://github.com/donho",
+    "followers_url": "https://api.github.com/users/donho/followers",
+    "following_url": "https://api.github.com/users/donho/following{/other_user}",
+    "gists_url": "https://api.github.com/users/donho/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/donho/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/donho/subscriptions",
+    "organizations_url": "https://api.github.com/users/donho/orgs",
+    "repos_url": "https://api.github.com/users/donho/repos",
+    "events_url": "https://api.github.com/users/donho/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/donho/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "fe922d8aec65bd65871481cdd3a73c7a92246041",
+      "url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/commits/fe922d8aec65bd65871481cdd3a73c7a92246041",
+      "html_url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/fe922d8aec65bd65871481cdd3a73c7a92246041"
+    }
+  ],
+  "stats": {
+    "total": 12,
+    "additions": 10,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "8763b243411f03923ac7df02b729dbd0dbb3848b",
+      "filename": "PowerEditor/src/winmain.cpp",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 2,
+      "changes": 12,
+      "blob_url": "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/4ff4bf65d62835e33d7d92394bad2c8228d61673/PowerEditor%2Fsrc%2Fwinmain.cpp",
+      "raw_url": "https://github.com/notepad-plus-plus/notepad-plus-plus/raw/4ff4bf65d62835e33d7d92394bad2c8228d61673/PowerEditor%2Fsrc%2Fwinmain.cpp",
+      "contents_url": "https://api.github.com/repos/notepad-plus-plus/notepad-plus-plus/contents/PowerEditor%2Fsrc%2Fwinmain.cpp?ref=4ff4bf65d62835e33d7d92394bad2c8228d61673",
+      "patch": "@@ -353,8 +353,16 @@ int getGhostTypingSpeedFromParam(ParamVector & params)\n \tstd::wstring speedStr;\r\n \tif (!getParamValFromString(L\"-qSpeed\", params, speedStr))\r\n \t\treturn -1;\r\n-\t\r\n-\tint speed = std::stoi(speedStr, 0);\r\n+\r\n+\tint speed = -1;\r\n+\ttry {\r\n+\t\tspeed = std::stoi(speedStr, 0);\r\n+\t}\r\n+\tcatch (...)\r\n+\t{\r\n+\t\treturn -1;\r\n+\t}\r\n+\r\n \tif (speed <= 0 || speed > 3)\r\n \t\treturn -1;\r\n \r"
+    }
+  ]
+}
