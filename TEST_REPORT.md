@@ -1,6 +1,6 @@
 # Verification — Dictionary Search 0.2.0
 
-Date: 2026-12-26. Status: publication candidate, not an approved catalog release.
+Updated: 2026-12-27. Status: publication candidate, not an approved catalog release.
 
 ## Executed locally
 
@@ -37,17 +37,31 @@ The portable job also ran AddressSanitizer/UndefinedBehaviorSanitizer successful
 Release packaging reuses exactly those tested DLL bytes and checks that compiled
 source files still match that commit (allowing Git line-ending normalization).
 
-## Reviewed, but not executed inside Notepad++
+## User-reported Windows verification — 2026-12-27
 
-The Replace All handler follows the documented NPPN_GLOBALMODIFIED notification.
-Host integration is not proven by a successful DLL-loading test.
+The tester confirmed plugin operation in Notepad++ 8.9.9.1 x64 and, on a second
+computer, 8.9.9.1 x86. The tester also confirmed the described local-list/debug
+Plugins Admin procedure: installation, removal and reinstallation on both
+architectures. These are user-reported results, not an independently observed
+GUI session. Per-case GUI logs and the exact debug executable build were not
+separately supplied.
 
-## Pending
+The catalog minimum is narrowed from the unverified 8.6.5 target to 8.9.9.1.
+The x64/x86 DLLs and installer ZIPs are unchanged. Metadata in the original
+release assets records the earlier draft; use the live catalog PR for the
+updated minimum: https://github.com/notepad-plus-plus/nppPluginList/pull/1354
 
-- Full Notepad++ integration: docking, themes, dialogs, highlighting, selections,
-  notifications, cancellation, exports and shutdown.
-- Oldest/newest Notepad++ compatibility and Plugins Admin install/update/remove.
-- Antivirus scanning, signing and external security review have not been performed.
+## Scope and limitations
 
-The release is a preview. The catalog submission must remain a draft until host
-integration checks are completed. Raw local environment logs are not published.
+- Earlier Notepad++ releases and future releases were not tested.
+- Reinstallation does not establish an upgrade from an older DictionarySearch
+  release; that scenario is not claimed for this initial public version.
+- The detailed Windows checklist remains a regression guide. The user report
+  does not supply an individual result for every edge case on that list.
+- Antivirus scanning, signing and external security review are not claimed.
+- Catalog acceptance remains the maintainers' decision. The plugin is not yet
+  included in the official Plugins Admin list.
+
+Packaged documentation describes the checks available at publication time;
+this live report records the subsequent user verification. Raw local environment
+logs are not published.

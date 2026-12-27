@@ -48,8 +48,9 @@ The plugin neither renders HTML nor executes it.
 
 ## Installation
 
-Target: Windows 10/11, Notepad++ 8.6.5 or newer, matching x64 or x86 architecture.
-This target range still requires Windows integration validation before submission.
+Target: Windows 10/11, Notepad++ 8.9.9.1 or newer, matching x64 or x86 architecture.
+The tester confirmed operation and Plugins Admin install/remove/reinstall on
+Notepad++ 8.9.9.1 for both x64 and x86. Earlier host versions are not claimed.
 ARM64 is not supplied. See [TEST_REPORT.md](TEST_REPORT.md) for completed checks.
 
 1. Download the ZIP matching **Notepad++**, which may differ from the OS architecture.
