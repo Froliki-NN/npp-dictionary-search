@@ -22,12 +22,19 @@ The DLL bytes in this release are the exact DLL bytes from that successful run.
 The publication job verifies unchanged source code and updates only the packaged
 documentation, then generates hashes for the final ZIPs.
 
-### Still pending
+### User verification update — 2026-12-27
 
-Full integration in Notepad++: docking, interactive import, highlighting, theme
-switching, edit notifications and Plugins Admin install/update/remove. The target
-minimum is Notepad++ 8.6.5; the host-version range has not yet been validated.
-Catalog metadata is a draft and must not be merged before these checks complete.
+The tester confirmed plugin operation and Plugins Admin installation, removal
+and reinstallation on Notepad++ 8.9.9.1 x64 and x86 (on separate computers).
+These results are user-reported; an exact debug build and per-case GUI logs
+were not separately provided. Upgrade from an older DictionarySearch release
+is not claimed.
+
+The catalog minimum is now 8.9.9.1; the earlier 8.6.5 target was not validated.
+The original archives and draft metadata assets are unchanged. Current catalog
+metadata is in [PR #1354](https://github.com/notepad-plus-plus/nppPluginList/pull/1354).
+See the [live verification report](https://github.com/Froliki-NN/npp-dictionary-search/blob/main/TEST_REPORT.md)
+for the latest test scope. Acceptance into the official catalog is pending.
 The DLLs are unsigned; no antivirus approval or external security audit is claimed.
 
 ### Manual installation

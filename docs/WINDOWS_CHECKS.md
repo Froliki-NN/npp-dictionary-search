@@ -1,4 +1,9 @@
-# Windows integration checks — NOT YET RUN
+# Windows integration regression checklist
+
+On 2026-12-27, the tester confirmed plugin operation and Plugins Admin
+installation/removal/reinstallation on Notepad++ 8.9.9.1 x64 and x86. This is a
+user-reported result; individual evidence for every case below was not supplied.
+See ../TEST_REPORT.md for scope. The list below remains a regression guide.
 
 Record Windows, Notepad++ and plugin versions, architecture and expected/actual
 behavior for each item. Run both x64 and x86, with the declared oldest host version
